@@ -1,0 +1,27 @@
+$ node --test tests/*.test.ts && node scripts/live-demo.ts
+
+✔ read-only tools run without approval and results reach the model (6.969367ms)
+✔ consequential tools are gated: denial leaves the file untouched (2.157647ms)
+✔ approved edit requires exactly one match (1.447081ms)
+✔ workspace boundary and protected paths (1.051904ms)
+✔ tool errors are returned to the model instead of crashing (1.075792ms)
+✔ sessions persist across runs (2.111307ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.650069
+tool read_file({"path":"app.py"}) -> def add(a, b): |     return a - b  # BUG | 
+tool edit_file({"path":"app.py","old_text":"return a - b","new_text":"return a + b"}) -> edited app.py
+assistant: The file app.py has been edited successfully. The 'add' function now correctly adds instead of subtracting.
+FINAL: The file app.py has been edited successfully. The 'add' function now correctly adds instead of subtracting.
+approval requests: [ 'edit_file' ]
+app.py now:
+def add(a, b):
+    return a + b  # BUG
+
+
+[exit code 0]
